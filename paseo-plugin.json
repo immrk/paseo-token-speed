@@ -1,0 +1,23 @@
+{
+  "id": "token-speed",
+  "name": "Token Speed",
+  "description": "Displays real-time token generation speed (tok/s) and time to first token (TTFT) from local agent session storage.",
+  "icon": "assets/icon.png",
+  "media": [
+    "assets/screenshot-en.png",
+    "assets/settings-en.png"
+  ],
+  "requirements": {
+    "paseo": ">=0.20.3"
+  },
+  "translations": {
+    "zh-CN": {
+      "name": "Token 实时速率",
+      "description": "从本地真实会话存储实时展示模型生成速率（tok/s）与首字延迟（TTFT）。",
+      "media": [
+        "assets/screenshot-zh-CN.png",
+        "assets/settings-zh-CN.png"
+      ]
+    }
+  }
+}
