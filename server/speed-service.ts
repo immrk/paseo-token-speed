@@ -1,4 +1,4 @@
-import type { PaseoAgent, PaseoApi } from "@getpaseo/client";
+import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 import type { SpeedDataSource, SpeedReadOutput } from "../shared/contracts";
 import { aggregateSteps, MAX_RECENT_STEPS } from "../shared/metrics";
 import { AntigravityReader, type ProviderReadResult } from "./readers/antigravity";
@@ -57,21 +57,21 @@ export class SpeedService {
     this.fallback = new FallbackReader();
   }
 
-  async read(agentId: string, paseo: PaseoApi): Promise<SpeedReadOutput> {
+  async read(
+    agentId: string,
+    paseo: PluginHandlerContext["paseo"],
+  ): Promise<SpeedReadOutput> {
     const nowMs = Date.now();
-    let agent: PaseoAgent | null = null;
     try {
       const refreshed = await paseo.agents.ref(agentId).refresh();
-      agent = refreshed?.agent ?? null;
+      const agent = refreshed?.agent ?? null;
+      if (!agent) {
+        return emptyOutput(agentId, null, nowMs);
+      }
+      return this.readFromAgent(agent, nowMs);
     } catch {
       return emptyOutput(agentId, null, nowMs);
     }
-
-    if (!agent) {
-      return emptyOutput(agentId, null, nowMs);
-    }
-
-    return this.readFromAgent(agent, nowMs);
   }
 
   readFromAgent(agent: SpeedAgentInput, nowMs = Date.now()): SpeedReadOutput {

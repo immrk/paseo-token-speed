@@ -1,7 +1,7 @@
 {
   "name": "paseo-token-speed",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Displays real-time token generation speed (tok/s) and time to first token (TTFT) from local agent session storage.",
   "license": "MIT",
   "repository": {
